@@ -1,0 +1,6 @@
+{
+  "name": "Личный ИИ Ассистент",
+  "description": "Ваш личный ИИ-помощник для решения повседневных задач: ответы на вопросы, идеи, списки дел и советы.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

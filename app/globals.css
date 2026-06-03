@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), system-ui;
+  --font-display: var(--font-display), system-ui;
+  --font-mono: var(--font-mono), monospace;
+
+  --color-app-bg: var(--app-bg);
+  --color-app-text: var(--app-text);
+  --color-app-text-muted: var(--app-text-muted);
+  --color-app-text-title: var(--app-text-title);
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-bubble-user-bg: var(--bubble-user-bg);
+  --color-bubble-user-text: var(--bubble-user-text);
+  --color-bubble-bot-bg: var(--bubble-bot-bg);
+  --color-bubble-bot-text: var(--bubble-bot-text);
+  --color-active-chat-bg: var(--active-chat-bg);
+  --color-hover-chat-bg: var(--hover-chat-bg);
+}
+
+:root {
+  --app-bg: #fbfbfd; /* Luxurious Alabaster / Crisp off-white studio background */
+  --app-text: #0f1115; /* Rich dark coal */
+  --app-text-muted: #626a7a; /* Slate/steel grey for refined secondary text */
+  --app-text-title: #0f1115;
+  --sidebar-bg: #f2f4f8; /* Soft subtle cool-breeze grey */
+  --sidebar-border: #e4e9f0; /* Ultra-crisp thin border */
+  --card-bg: #ffffff; 
+  --card-border: #e4e9f0; 
+  --input-bg: #ffffff; 
+  --input-border: #d1d8e6; 
+  --bubble-user-bg: #4f46e5; /* Radiant Royal Indigo */
+  --bubble-user-text: #ffffff;
+  --bubble-bot-bg: #ffffff; 
+  --bubble-bot-text: #0f1115; 
+  --active-chat-bg: #ffffff; 
+  --hover-chat-bg: rgba(228, 233, 242, 0.75); 
+}
+
+/* Premium Celestial Obsidian & Cosmic Dark Theme */
+:root[data-theme="dark"] {
+  --app-bg: #05050a; /* True Deep Space Void (Obsidian Black) */
+  --app-text: #f1f3f7; /* Off-white cashmere */
+  --app-text-muted: #858e9f; /* Cosmic stardust grey */
+  --app-text-title: #ffffff;
+  --sidebar-bg: #0a0a12; /* Deepest Midnight Nebula */
+  --sidebar-border: #171728; /* Indigo-tinted obsidian border */
+  --card-bg: #10101f; /* Elegant core module depths */
+  --card-border: #1c1c34; /* Star-night border */
+  --input-bg: #0f0f1d; 
+  --input-border: #252542; 
+  --bubble-user-bg: #6366f1; /* Glowing Hyper-Indigo */
+  --bubble-user-text: #ffffff;
+  --bubble-bot-bg: #10101f; 
+  --bubble-bot-text: #f1f3f7; 
+  --active-chat-bg: #141426; 
+  --hover-chat-bg: rgba(30, 30, 58, 0.55); 
+}
+
+/* System Theme Media Queries */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --app-bg: #05050a;
+    --app-text: #f1f3f7;
+    --app-text-muted: #858e9f;
+    --app-text-title: #ffffff;
+    --sidebar-bg: #0a0a12;
+    --sidebar-border: #171728;
+    --card-bg: #10101f;
+    --card-border: #1c1c34;
+    --input-bg: #0f0f1d;
+    --input-border: #252542;
+    --bubble-user-bg: #6366f1;
+    --bubble-user-text: #ffffff;
+    --bubble-bot-bg: #10101f;
+    --bubble-bot-text: #f1f3f7;
+    --active-chat-bg: #141426;
+    --hover-chat-bg: rgba(30, 30, 58, 0.55);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --app-bg: #fbfbfd;
+    --app-text: #0f1115;
+    --app-text-muted: #626a7a;
+    --app-text-title: #0f1115;
+    --sidebar-bg: #f2f4f8;
+    --sidebar-border: #e4e9f0;
+    --card-bg: #ffffff;
+    --card-border: #e4e9f0;
+    --input-bg: #ffffff;
+    --input-border: #d1d8e6;
+    --bubble-user-bg: #4f46e5;
+    --bubble-user-text: #ffffff;
+    --bubble-bot-bg: #ffffff;
+    --bubble-bot-text: #0f1115;
+    --active-chat-bg: #ffffff;
+    --hover-chat-bg: rgba(228, 233, 242, 0.75);
+  }
+}
+
+/* Hide scrollbars but support scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Smooth typography transitions and subtle focus glows */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, textarea {
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Keyframe Animations */
+@keyframes accentGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.45)) drop-shadow(0 0 25px rgba(139, 92, 246, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.7)) drop-shadow(0 0 35px rgba(139, 92, 246, 0.45));
+  }
+}
+
+.glow-logo {
+  animation: accentGlow 4s infinite ease-in-out;
+}
